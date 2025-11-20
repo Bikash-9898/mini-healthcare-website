@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - HealthCare Plus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>HealthCare Plus</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="index.html#doctors" class="nav-link">Doctors</a></li>
+                    <li><a href="appointment.html" class="nav-link active">Appointments</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointment Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book Your Appointment</h1>
+            <p>Schedule a visit with our expert medical professionals</p>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-wrapper">
+                <div class="appointment-form-container">
+                    <h2>Appointment Details</h2>
+                    <form id="appointmentForm" class="appointment-form">
+                        <!-- Step 1: Doctor Selection -->
+                        <div class="form-step active" id="step1">
+                            <h3>Step 1: Select Doctor</h3>
+                            <div class="doctor-selection">
+                                <div class="doctor-option" data-doctor="Dr. Sarah Johnson" data-specialty="Cardiologist">
+                                    <div class="doctor-option-image">
+                                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop" alt="Dr. Sarah Johnson">
+                                    </div>
+                                    <div class="doctor-option-info">
+                                        <h4>Dr. Sarah Johnson</h4>
+                                        <p>Cardiologist</p>
+                                        <span class="availability">Available Today</span>
+                                    </div>
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="doctor-option" data-doctor="Dr. Michael Chen" data-specialty="Neurologist">
+                                    <div class="doctor-option-image">
+                                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=150&h=150&fit=crop" alt="Dr. Michael Chen">
+                                    </div>
+                                    <div class="doctor-option-info">
+                                        <h4>Dr. Michael Chen</h4>
+                                        <p>Neurologist</p>
+                                        <span class="availability">Available Today</span>
+                                    </div>
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="doctor-option" data-doctor="Dr. Emily Rodriguez" data-specialty="Pediatrician">
+                                    <div class="doctor-option-image">
+                                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop" alt="Dr. Emily Rodriguez">
+                                    </div>
+                                    <div class="doctor-option-info">
+                                        <h4>Dr. Emily Rodriguez</h4>
+                                        <p>Pediatrician</p>
+                                        <span class="availability">Available Today</span>
+                                    </div>
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="doctor-option" data-doctor="Dr. James Wilson" data-specialty="General Physician">
+                                    <div class="doctor-option-image">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&h=150&fit=crop" alt="Dr. James Wilson">
+                                    </div>
+                                    <div class="doctor-option-info">
+                                        <h4>Dr. James Wilson</h4>
+                                        <p>General Physician</p>
+                                        <span class="availability">Available Today</span>
+                                    </div>
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+
+                        <!-- Step 2: Date & Time -->
+                        <div class="form-step" id="step2">
+                            <h3>Step 2: Select Date & Time</h3>
+                            <div class="form-group">
+                                <label for="apptDate">Preferred Date *</label>
+                                <input type="date" id="apptDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Available Time Slots</label>
+                                <div class="time-slots">
+                                    <button type="button" class="time-slot" data-time="09:00">9:00 AM</button>
+                                    <button type="button" class="time-slot" data-time="10:00">10:00 AM</button>
+                                    <button type="button" class="time-slot" data-time="11:00">11:00 AM</button>
+                                    <button type="button" class="time-slot" data-time="12:00">12:00 PM</button>
+                                    <button type="button" class="time-slot" data-time="14:00">2:00 PM</button>
+                                    <button type="button" class="time-slot" data-time="15:00">3:00 PM</button>
+                                    <button type="button" class="time-slot" data-time="16:00">4:00 PM</button>
+                                    <button type="button" class="time-slot" data-time="17:00">5:00 PM</button>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Patient Information -->
+                        <div class="form-step" id="step3">
+                            <h3>Step 3: Your Information</h3>
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" min="1" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Additional Details -->
+                        <div class="form-step" id="step4">
+                            <h3>Step 4: Additional Details</h3>
+                            <div class="form-group">
+                                <label for="reason">Reason for Visit</label>
+                                <textarea id="reason" rows="4" placeholder="Please describe your symptoms or reason for the appointment"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="insurance">Insurance Provider</label>
+                                <input type="text" id="insurance" placeholder="Optional">
+                            </div>
+                            <div class="form-group">
+                                <label for="previousVisit">Previous Visit to Our Clinic?</label>
+                                <select id="previousVisit">
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="terms" required>
+                                    I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">Previous</button>
+                                <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Appointment Summary Sidebar -->
+                <div class="appointment-summary">
+                    <h3>Appointment Summary</h3>
+                    <div class="summary-content">
+                        <div class="summary-item">
+                            <span class="summary-label">Doctor:</span>
+                            <span class="summary-value" id="summaryDoctor">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Specialty:</span>
+                            <span class="summary-value" id="summarySpecialty">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Date:</span>
+                            <span class="summary-value" id="summaryDate">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Time:</span>
+                            <span class="summary-value" id="summaryTime">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Patient:</span>
+                            <span class="summary-value" id="summaryPatient">-</span>
+                        </div>
+                    </div>
+                    <div class="summary-help">
+                        <h4><i class="fas fa-info-circle"></i> Need Help?</h4>
+                        <p>Call us at <strong>+1 (555) 123-4567</strong> or email <strong>info@healthcareplus.com</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Appointment Booked Successfully!</h2>
+            <p>Your appointment has been confirmed. You will receive a confirmation email shortly.</p>
+            <div class="appointment-details-confirm">
+                <p><strong>Appointment ID:</strong> <span id="appointmentId"></span></p>
+            </div>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-heartbeat"></i> HealthCare Plus</h3>
+                    <p>Your trusted partner in healthcare. We provide comprehensive medical services with compassion and excellence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#doctors">Doctors</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive, Health City,Kathmandu Nepal</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@healthcareplus.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 8:00 PM<br>Sat-Sun: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p class="emergency">For medical emergencies, call:</p>
+                    <p class="emergency-number"><i class="fas fa-phone-alt"></i> 911</p>
+                    <p class="emergency-number"><i class="fas fa-ambulance"></i> +1 (555) 911-HELP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthCare Plus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="appointment.js"></script>
+</body>
+</html>
+
